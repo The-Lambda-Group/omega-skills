@@ -13,6 +13,7 @@ Invoke a child only after you have read this skill. Each says what it is for:
 - **`omega-database-pages`** — creating a database page (columns, key, views, README entry) and
   writing to one: rows, row pages, a row's column values. Use it before any `add_page … database`
   or `write` to a database page.
+- **`omega-design-documents`** — keep a database page current from another one (a count or sum per group): create, check, update (merge), resume, rebuild or delete a Design Document block by Path.
 - **`omega-components`** — the component / library / install model. Use it before touching a
   component or an install.
 - **`omega-devcontainers`** — defining and building a devcontainer image from a features spec.
