@@ -6,6 +6,8 @@ description: Turn a file the agent already has into a shareable public link and 
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Omega Present File
 
 Give the user a link to a file. The runtime tells you two things through the environment:

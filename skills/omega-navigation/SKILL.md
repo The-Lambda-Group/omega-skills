@@ -6,6 +6,8 @@ description: Use when you have the query-omega OmegaAI MCP tools and need to fin
 **This is the ROOT skill of the Omega skills tree.** It has no parent. Every other Omega skill is a
 child of this one and will tell you to come here first.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 ## Children
 
 Invoke a child only after you have read this skill. Each says what it is for:

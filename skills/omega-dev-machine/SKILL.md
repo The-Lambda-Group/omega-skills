@@ -6,6 +6,8 @@ description: Use when development work needs the user's Dev Machine — before t
 **Parent skill: `omega-dev-coordinate`.** If you have not invoked `omega-dev-coordinate` yet, invoke
 it first — it says who does what in development work — then come back here.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Dev Machine
 
 ## The model

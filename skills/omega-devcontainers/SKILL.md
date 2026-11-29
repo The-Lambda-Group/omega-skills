@@ -6,6 +6,8 @@ description: How to define and build a devcontainer in OmegaAI — a reproducibl
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Omega Devcontainers
 
 ## When to use

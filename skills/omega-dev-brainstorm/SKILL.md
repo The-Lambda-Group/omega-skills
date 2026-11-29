@@ -7,6 +7,8 @@ description: Use when the user wants to brainstorm, explore or design a change t
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Development Brainstorm
 
 From an idea to a spec the user has approved. The design comes out of the conversation — questions,
