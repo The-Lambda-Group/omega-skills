@@ -17,6 +17,7 @@ Give the user a link to a file. The runtime tells you two things through the env
 
 Both are set in your shell environment (`echo "$ARTIFACT_DIR" "$ARTIFACT_BASE_URL"`). If either is
 missing or empty, tell the user you cannot share files right now — do not guess a URL.
+If either variable is empty, say that this pod has no shared-files setting and that it is not caused by a replaced container or a wiped home folder; do not promise that a fresh session fixes it.
 
 ## Procedure
 
