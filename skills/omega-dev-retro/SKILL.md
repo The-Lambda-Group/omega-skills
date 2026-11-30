@@ -7,6 +7,8 @@ description: Use when a plan's Status is done and no retro exists for it, when t
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Development Retro
 
 A retro is the record of how a finished plan went: what was built, what went wrong, what the user

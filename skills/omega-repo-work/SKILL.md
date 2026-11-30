@@ -9,6 +9,8 @@ uses three siblings: `omega-installing-software` (the container and its worker),
 `omega-devcontainers` ("Git with GitHub": the sign-in) and `omega-long-running-work` (jobs longer
 than ten minutes, and services like a database that later bash calls need).
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Working in a Repository
 
 ## The model

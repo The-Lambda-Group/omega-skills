@@ -5,6 +5,8 @@ description: Run a command or a service on a prebuilt Devcontainer image with no
 
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it first, then come back here.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Pod Runs
 
 A Run starts a pod from a Devcontainer image that is already built, runs one program in it, and ends the pod. No agent session is involved. Use `omega-installing-software` instead when the work needs an agent to think.

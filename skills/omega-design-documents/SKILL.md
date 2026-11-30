@@ -6,6 +6,8 @@ description: Use when a database page should hold a result kept current from ano
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Omega Design Documents
 
 A Design Document block, on a page, keeps an **Output Page** (a database page) current from an

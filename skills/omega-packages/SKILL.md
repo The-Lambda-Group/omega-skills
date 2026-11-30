@@ -6,6 +6,8 @@ description: discover, install, and use OmegaAI packages via the query-omega MCP
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Omega Packages
 
 See `omega-skills:omega-components` for the model — component vs package, library (definition) vs install (running instance) — before working through this journey.

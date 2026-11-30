@@ -7,6 +7,8 @@ description: Use when the user changes a decision, a requirement or a task in a 
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.
 
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+
 # Development Revise
 
 A change to a spec or plan is recorded in its ledger and made in place, so the file always says what
