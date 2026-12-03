@@ -63,6 +63,7 @@ folder is your **working root**: its `Notes/README` is your site map, and everyt
 for the task goes under it.
 
 5. **Follow its links.** From `Notes/README`, follow the branch it points you to, using `ls` and `read` to reach guides, `Skills/…` pages, and data. Blocks (devcontainers, volumes, service accounts, push connectors) do not appear in `ls` — the README names the page they live on, and `read` on that page shows them.
+6. **Uncited Claim.** An **Uncited Claim** is a claim about a blocker, the environment, a workspace, a page, the code or the platform that an agent makes without first following the links of the workspace's own Notes to the page that states it. Making an Uncited Claim is prohibited by this definition: before you say something is a blocker, missing or impossible, or state a fact about a workspace, descend from its Notes/README by links, read the page whole, and cite it. Finding pages by searching their text instead of following links is prohibited the same way.
 6. **When you land on a page you don't recognize, `describe` it rather than guessing from its name or path.** See "Finding out what a page is" below.
 
 ## Conventions

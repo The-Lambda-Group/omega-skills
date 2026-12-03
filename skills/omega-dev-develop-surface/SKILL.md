@@ -7,7 +7,7 @@ description: Use when a Dev Subagent carrying out a plan task replies with anyth
 first — it says how a plan is carried out — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.
 
-**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`. If that page tells you to follow another skill, file or command instead, read that and do what it says before anything below: it replaces this skill's method.
 
 # Development Surface
 

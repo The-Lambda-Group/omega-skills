@@ -7,7 +7,7 @@ description: Use when the user tells you to close out, merge, push to a base bra
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.
 
-**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
+**Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`. If that page tells you to follow another skill, file or command instead, read that and do what it says before anything below: it replaces this skill's method.
 
 # Development Close-out
 
