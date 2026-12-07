@@ -103,5 +103,7 @@ the log file, then report. Never `sleep` to wait for it and never poll it, becau
 model call and the exit wakes you anyway. A call that has already been running a while can be moved
 to the background by the user with the Background button; you do not do that yourself.
 
+The task lives only as long as the session's Claude Hold: the platform keeps the hold open for at most 4 hours (`CLAUDE_HOLD_TIMEOUT_MS`), and a silent task is kept alive by a 30-second heartbeat line (`CLAUDE_STREAM_KEEPALIVE_MS`). If the platform loses the pod or reaches that limit, your task is stopped and you receive a message starting `[platform notice] Your background task was stopped`: its output is incomplete, so check what it wrote and rerun the work in pieces that finish within one turn. A job that must outlast 4 hours, or the container, is a section 2 job. If a task that said it would wake you never does and the work stopped part-way with no such message, say so to the user: the signature is in `pages/kb/projects/omega-ai-agent-service/agent-session-monitoring.html`, "5. A Claude Hold ended silently".
+
 This holds only in the AI panel chat. A job message that reaches you over HTTP (`async: true`) or from a
 cron has no open chat to keep the session busy, so the task ends with your turn: use sections 2 and 3.
