@@ -40,7 +40,7 @@ command, with its `--app-id`, of a page it must follow).
 
 When the job's notes say the repository is public and the job only reads it (an explore, a spec, a plan), skip this step and any sign-in check a phase skill asks for under it: clone with `git clone https://github.com/OWNER/REPOSITORY.git`, using the URL the notes give. A job that pushes, or a repository the notes do not call public, signs in as follows.
 
-Follow `omega-devcontainers`, "Git with GitHub (OAuth sign-in)", in the container that will run git.
+Follow `omega-devcontainers`, "Git with GitHub (OAuth sign-in)", in the container that will run git (the agent-service page `pages/agent-service/github-access.html` says which of the three routes applies).
 Use `https://github.com/...` remotes only. Never ask for, store or print a token.
 
 Do it at the start of **every** session, before the first `git fetch`, `clone` or `push`: the
@@ -81,7 +81,7 @@ A clone that already has `git config user.email` set keeps it.
 ## 4. Read the repo before writing code
 
 Read its `README.md`, then the docs it points to (layout, rules, the terms it defines, how to run
-it). The repo's docs are the source of truth for its commands: run them as they say, directly in
+it) and, when the work runs on Run Pods, the repo's `pages/AREA/local-development/run-pod.html` if it exists. The repo's docs are the source of truth for its commands: run them as they say, directly in
 the container. Install its dependencies the way its docs say (for a Node repo with a
 `package-lock.json`, `npm ci`). Add no dependency the job did not ask for.
 
