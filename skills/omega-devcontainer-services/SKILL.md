@@ -63,7 +63,7 @@ qo service status web --devcontainer "$DC"
 qo service stop web --devcontainer "$DC"
 ```
 
-- A service name is 1 to 20 characters: lower-case letters, digits and dashes, starting with a letter and not ending with a dash. The port is 1 to 65535. Two services of one Devcontainer cannot share a port (`PortInUseException`).
+- A service name is 1 to 20 characters: lower-case letters, digits and dashes, starting with a letter and not ending with a dash. The port is 1 to 65535. A port is unique per Pod Key on one Devcontainer: two services with the same Pod Key (or both with none) cannot share a port (`PortInUseException`), and two services with different Pod Keys can.
 - Run `up` again with the same name to change its port or its Pod Key.
 - `up` and `status` print the service as JSON, with its `service-id`, `host`, `url`, `port`, `pod-key` and `state`. `state` is read from the service's own address only: `running` when the address exists, `gone` when it does not. It does not say whether the Devcontainer's always-on ASP is running or whether your program answers; when nothing answers, visiting the address gives HTTP status `503`.
 - `stop` removes the address and its forwarding. It does not stop the pod or any program in it. Stopping a service that is not stored answers `omega/query/no-return`, so `qo service stop` is safe to repeat.
@@ -78,7 +78,7 @@ qo service stop web --devcontainer "$DC"
 ## Limits
 
 - Deleting a Devcontainer that still has a service is refused with `DevcontainerHasServicesException`: stop its services first. Writing it `"serverless"` is not refused; its services keep their addresses, read `running`, and answer `503` until it is always-on again.
-- `qo get "system:#service:$DC"` lists a Devcontainer's services: a `services` list whose items carry `service-id`, `name`, `port` and `pod-key`. `qo service status` reads one service by its name, with its `state`.
+- `qo get "system:#service:$DC"` lists a Devcontainer's services: a `services` list whose items carry `service-id`, `name` and `port`, and `pod-key` only for a service that has one. `qo service status` reads one service by its name, with its `state`.
 - An always-on pod is owned for good by the first Account whose session joins it; a session of another Account is refused with `always-on-pod-owned`. To clear the owner, set `executionType` to `"serverless"` and then to `"always-on"` again. There is no takeover, and the owner stays even if its Account is deleted. No session ever stops an always-on pod: a serverless session of another Account that needs its Volume is refused with `VolumeInUseError`, and until a session of the owner has joined the pod, its Volumes are not guarded. Its chat is readable while the pod lives and lost when the pod is replaced.
 
 ## Security
