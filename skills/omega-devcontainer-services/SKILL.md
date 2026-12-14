@@ -1,6 +1,6 @@
 ---
 name: omega-devcontainer-services
-description: Use when a Devcontainer's pod must run all the time instead of only when a session needs it (set `executionType` to `"always-on"`), or when a port of a Devcontainer's pod must answer on a web address of its own (a Devcontainer Service, made with `qo service up`, read with `qo service status`, removed with `qo service stop`). These are two separate things: an always-on Devcontainer needs no service, and a service starts nothing. Covers both, that a Devcontainer has one Execution Type and its sessions run in its always-on pod, who may manage a service (only those the Devcontainer allows: a service has no permission of its own), that visiting one is public, how a session starts your program, a tested VNC recipe and an untested Plex recipe.
+description: Use when a Devcontainer's pod must run all the time instead of only when a session needs it (set `executionType` to `"always-on"`), or when a port of a Devcontainer's pod must answer on a web address of its own (a Devcontainer Service, made with `qo service up`, read with `qo service status`, removed with `qo service stop`). These are two separate things: an always-on Devcontainer needs no service, and a service starts nothing. Covers both, that a Devcontainer has one Execution Type and its sessions run in its always-on pod, who may manage a service (write permission on the Devcontainer; a service has no permission of its own), that visiting one is public, how a session starts your program, a tested VNC recipe and an untested Plex recipe.
 ---
 
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
@@ -46,9 +46,10 @@ An always-on pod has one owner. The first Account whose session joins it owns it
 
 ## Devcontainer Services
 
-A **Devcontainer Service** is a name and a port on a Devcontainer, and nothing else: it has no command and no environment variables. It gives that port an address of its own, its **Service Host**: for a service named `web` on a Devcontainer whose id begins `7f3c91aa-`, it is `https://web-7f3c91aa.svc.cloud.queryomega.com` (the service name, a dash, the part of the Devcontainer's id before its first dash). The address has a certificate.
+A **Devcontainer Service** is a name and a port on a Devcontainer, and an optional Pod Key: it has no command and no environment variables. It gives that port an address of its own, its **Service Host**: for a service named `web` on a Devcontainer whose id begins `7f3c91aa-`, it is `https://web-7f3c91aa.svc.cloud.queryomega.com` (the service name, a dash, the part of the Devcontainer's id before its first dash). The address has a certificate.
 
 - A service does two things: it makes that address, and it forwards the address to its port in the Devcontainer's always-on ASP. That is all.
+- With a Pod Key (`--pod-key`), the service gets its own ClusterIP Service selecting that Run Pod, so the address reaches the Run Pod and not the Devcontainer's always-on ASP. The Pod Key is the `pod_id` that `qo run` printed; read the pod with `qo pod status POD_ID`. With none, the Devcontainer's own Service is used as before. A service whose Run Pod is gone answers an error; it never falls back to the Devcontainer's own Service.
 - A service starts nothing and stops nothing. Adding, changing or removing a service never starts, stops or restarts the pod, so the other services of that Devcontainer stay up.
 - Something in the pod must listen on the port, on all addresses (`0.0.0.0`), not only on `localhost`. A service does not start that program.
 - When the Devcontainer's ASP is not running (it is still starting, or the Devcontainer is serverless), the address answers HTTP status `503`.
@@ -57,26 +58,27 @@ A **Devcontainer Service** is a name and a port on a Devcontainer, and nothing e
 dcid() { qo block devcontainer get "$1" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const f=o=>o&&typeof o==="object"?(o["devcontainer-id"]||Object.values(o).map(f).find(Boolean)):undefined;console.log(f(JSON.parse(s)))})'; }
 DC=$(dcid "Resources/Containers@web-env")
 qo service up web --devcontainer "$DC" --port 8000
+qo service up engine --devcontainer "$DC" --port 4024 --pod-key "$POD_KEY"
 qo service status web --devcontainer "$DC"
 qo service stop web --devcontainer "$DC"
 ```
 
-- A service name is 1 to 20 characters: lower-case letters, digits and dashes, starting with a letter and not ending with a dash. The port is 1 to 65535. Two services of one Devcontainer cannot share a port (`PortInUseException`).
-- Run `up` again with the same name to change its port.
-- `up` and `status` print the service as JSON, with its `service-id`, `host`, `url`, `port` and `state`. `state` is read from the service's own address only: `running` when the address exists, `gone` when it does not. It does not say whether the Devcontainer's always-on ASP is running or whether your program answers; when nothing answers, visiting the address gives HTTP status `503`.
+- A service name is 1 to 20 characters: lower-case letters, digits and dashes, starting with a letter and not ending with a dash. The port is 1 to 65535. A port is unique per Pod Key on one Devcontainer: two services with the same Pod Key (or both with none) cannot share a port (`PortInUseException`), and two services with different Pod Keys can.
+- Run `up` again with the same name to change its port or its Pod Key.
+- `up` and `status` print the service as JSON, with its `service-id`, `host`, `url`, `port`, `pod-key` and `state`. `state` is read from the service's own address only: `running` when the address exists, `gone` when it does not. It does not say whether the Devcontainer's always-on ASP is running or whether your program answers; when nothing answers, visiting the address gives HTTP status `503`.
 - `stop` removes the address and its forwarding. It does not stop the pod or any program in it. Stopping a service that is not stored answers `omega/query/no-return`, so `qo service stop` is safe to repeat.
-- A service is stored at the path `system:#service:$DC:web`. `qo service up` is a `qo write` of that path, `status` is a `qo get` and `stop` is a `qo delete`. A write that carries any field but the port (for example `command` or `env`) is refused with `UnsupportedServiceKeyException`.
+- A service is stored at the path `system:#service:$DC:web`. `qo service up` is a `qo write` of that path, `status` is a `qo get` and `stop` is a `qo delete`. A write that carries any field but the port and `pod-key` (for example `command` or `env`) is refused with `UnsupportedServiceKeyException`.
 
 ## Who may do what
 
 - **Visiting a service is public.** Anyone who has its address can open it. The program behind it must ask for its own password; OmegaAI adds no sign-in.
-- **Managing a service is not, and a service has no permission of its own.** A Devcontainer's always-on ASP and every one of its services have no permission of their own, and none can be set: the Devcontainer's permission is theirs (a Resource-Level Access Policy). Every read, change, removal and status of them is decided once, by the Devcontainer's permission, in the OmegaAI API, and nothing else decides it. You may read a service, or list them, only if you may read its Devcontainer; you may change or remove one only if you may change its Devcontainer. Anyone else is refused with `PERMISSION_DENIED_EXCEPTION`.
+- **Managing a service is not, and a service has no permission of its own.** A Devcontainer's always-on ASP and every one of its services have no permission of their own, and none can be set: the Devcontainer's permission is theirs (a Resource-Level Access Policy). Every read, change, removal and status of them is decided once, by the Devcontainer's permission, in the OmegaAI API, and nothing else decides it. You may read a service, or list them, only if you may read its Devcontainer; you may change or remove one only if you have write permission on its Devcontainer, whatever Pod Key it names (the Pod Key is not checked against you). Anyone else is refused with `PERMISSION_DENIED_EXCEPTION`.
 - **The agent service decides nothing of its own.** Its routes for always-on pods and services take only ids. They read the Devcontainer and its services through the OmegaAI API with your credential, and make the cluster match what is stored. A refusal from the API is passed back to you; a call with no credential is refused with HTTP `401`. Being able to visit an address does not let you manage it.
 
 ## Limits
 
 - Deleting a Devcontainer that still has a service is refused with `DevcontainerHasServicesException`: stop its services first. Writing it `"serverless"` is not refused; its services keep their addresses, read `running`, and answer `503` until it is always-on again.
-- `qo get "system:#service:$DC"` lists a Devcontainer's services: a `services` list whose items carry `service-id`, `name` and `port`. `qo service status` reads one service by its name, with its `state`.
+- `qo get "system:#service:$DC"` lists a Devcontainer's services: a `services` list whose items carry `service-id`, `name` and `port`, and `pod-key` only for a service that has one. `qo service status` reads one service by its name, with its `state`.
 - An always-on pod is owned for good by the first Account whose session joins it; a session of another Account is refused with `always-on-pod-owned`. To clear the owner, set `executionType` to `"serverless"` and then to `"always-on"` again. There is no takeover, and the owner stays even if its Account is deleted. No session ever stops an always-on pod: a serverless session of another Account that needs its Volume is refused with `VolumeInUseError`, and until a session of the owner has joined the pod, its Volumes are not guarded. Its chat is readable while the pod lives and lost when the pod is replaced.
 
 ## Security
