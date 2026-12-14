@@ -121,6 +121,8 @@ The desktop must have a VNC password, because the address is public. The first c
 
 5. Read the password with a session on the Devcontainer (ask it to print `/home/agent/vnc-config/password.txt`). That puts the password in that session's messages, which only those who may read the session can read. Then open the service's `url` with `/vnc.html` added, press Connect, and type the password.
 
+A ready-made, installable version of this recipe is the Remote Control Browser package: one install makes the Volume, the always-on Devcontainer, the service and a service account that starts the desktop and Firefox. Read its docs with `qo search-packages "Remote Control Browser"`, then `qo get-package-docs` (public docs: `Public/Remote Control Browser`).
+
 ## Recipe: a Plex Media Server (untested)
 
 Untested: this recipe has not been run end to end. Only the server's start in the base image, as the `agent` user, was checked.
