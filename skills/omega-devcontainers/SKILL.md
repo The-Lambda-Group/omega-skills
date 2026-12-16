@@ -48,7 +48,7 @@ The spec is a JSON string on the block's `devcontainer-json` field. Only five to
 - **`features.runAfterFetch`** — shell commands that run after the fetch copy, as the `agent` user, in order, each as one Dockerfile `RUN` line. This is where a fetched project's dependencies get installed, so a pod that boots from the image starts with them in place: `{"features": {"fetch": [{"repo": "The-Lambda-Group/query-omega-oql", "ref": "production", "dest": "/opt/src/oql"}], "runAfterFetch": ["cd /opt/src/oql && npm ci --no-audit --no-fund"]}}`. Like `run`, it has no credential. A moved fetch ref re-runs these commands on the next build.
 - **`hostRequirements`** — the pod size a Run or session on this image asks for: `{"cpus": 2, "memory": "4gb", "storage": "20gb"}`. Any other key is rejected (`UnsupportedKey`). Changing it does not rebuild the image.
 - **`executionType`** — the Devcontainer's ASP Execution Model: `"serverless"` (the default when the key is absent; its pod starts when a session needs it) or `"always-on"` (its pod runs all the time once its build is `ready`, and Kubernetes starts it again when it crashes). Any other value is rejected with `UnsupportedExecutionType`. It is not part of the image. A session on an always-on Devcontainer is read from its pod: `qo session wait` and `qo agent get-messages` work while the pod lives, and the chat is lost when the pod is replaced (a spec change, a deploy or a lost node); the session itself stays listed. See `omega-devcontainer-services`.
-- **`docker`** — `true` makes the Devcontainer a Docker Devcontainer: its Run Pod runs Docker (an allowlisted Account only; see Docker Devcontainers in the agent-service docs). Any value but `true` is rejected with `UnsupportedDocker`.
+- **`docker`** — `true` makes the Devcontainer a Docker Devcontainer: its Run Pod runs Docker (a privileged container with its own node; see Docker Devcontainers in the agent-service docs). Any value but `true` is rejected with `UnsupportedDocker`.
 
 Each entry becomes a build step, applied in order: apt first, then pip, then each `run` command, then the `fetch` copy, then each `runAfterFetch` command.
 
@@ -88,7 +88,7 @@ Install software for yourself: change the Devcontainer's features, run `qo block
 - **You can't write while a build is in flight.** A save during `building` throws `omega/query-omega/devcontainer/BuildInProgress`. Wait for `ready`/`failed`, then write again.
 - **Read `build-error` on failure.** It's the actual build log, so the failing step (a missing apt package, a pip resolution error, a bad `run` command) is visible directly.
 - **`docker` is `true` or absent, never `false`.** `"docker": false` and `"docker": "yes"` are rejected at write with `omega/query-omega/devcontainer/UnsupportedDocker`; to turn Docker off, remove the key.
-- **A Docker Devcontainer is for an allowlisted Account and a Run Pod only.** Any other Account is refused with `DockerNotAllowedError` when the pod starts and no pod is made; a Docker spec is not an ASP. The key does not change the image.
+- **A Docker Devcontainer runs as a Run Pod only.** A Docker spec used by an ASP is refused with `DockerNotRunPodError` when the pod starts and no pod is made. The key does not change the image.
 
 ## A minimal end-to-end
 
