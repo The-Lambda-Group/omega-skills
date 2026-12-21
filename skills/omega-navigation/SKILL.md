@@ -3,6 +3,8 @@ name: omega-navigation
 description: Use when you have the query-omega OmegaAI MCP tools and need to find your bearings in a workspace — establishes the standard entry convention (know your Home and Session workspaces, read your memory in the Home workspace's Notes/README, ls the Session workspace's root, read its Notes/README and follow its links), how to create a missing Notes/README, and how to find out what an unfamiliar page is and what can be called on it (describe, then run).
 ---
 
+Announce: "I will read `Notes/Skills/omega-navigation` first before doing anything."
+
 **This is the ROOT skill of the Omega skills tree.** It has no parent. Every other Omega skill is a
 child of this one and will tell you to come here first.
 

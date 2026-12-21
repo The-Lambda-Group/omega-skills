@@ -3,6 +3,8 @@ name: omega-dev-machine
 description: Use when development work needs the user's Dev Machine — before the first Dev Subagent job of a conversation — or when the user asks whether they have a dev machine, asks you to set one up, or says theirs is broken or missing.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-machine` first before doing anything."
+
 **Parent skill: `omega-dev-coordinate`.** If you have not invoked `omega-dev-coordinate` yet, invoke
 it first — it says who does what in development work — then come back here.
 

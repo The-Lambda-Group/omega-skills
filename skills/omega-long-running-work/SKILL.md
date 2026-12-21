@@ -3,6 +3,8 @@ name: omega-long-running-work
 description: Use when a job in your shell will take longer than ten minutes — or a service (a database, an engine) that later bash calls of your turn use — whether you run it yourself or a job message tells you to follow this skill. Covers keeping the job's files where they survive, starting it so it keeps running between your tool calls, checking on it every nine minutes while keeping your turn open, and starting it again after your container restarts.
 ---
 
+Announce: "I will read `Notes/Skills/omega-long-running-work` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

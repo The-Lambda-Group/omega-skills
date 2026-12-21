@@ -3,6 +3,8 @@ name: omega-database-pages
 description: Use when creating or writing to an OmegaAI database page — new page (columns, key, views, README entry), adding a row, setting a row's column values, or an entry with both content and column data. Covers why a plain write can silently create a second, uuid-named page instead of updating the one you just made, and the primary-key rule that decides which happens.
 ---
 
+Announce: "I will read `Notes/Skills/omega-database-pages` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

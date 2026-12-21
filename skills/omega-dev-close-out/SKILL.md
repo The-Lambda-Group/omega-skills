@@ -3,6 +3,8 @@ name: omega-dev-close-out
 description: Use when the user tells you to close out, merge, push to a base branch, deploy or release finished development work (their instruction is the approval: do it, do not ask again), or when something tells you the user already said so; also whenever a plan is done and its retro is written (then ask once, because nobody has said to close out).
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-close-out` first before doing anything."
+
 **Parent skill: `omega-dev-coordinate`.** If you have not invoked `omega-dev-coordinate` yet, invoke
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.

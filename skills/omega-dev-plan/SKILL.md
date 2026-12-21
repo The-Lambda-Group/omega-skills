@@ -3,6 +3,8 @@ name: omega-dev-plan
 description: Use when the user approves a spec and wants the implementation plan written, or when a Dev Subagent's job message says to follow omega-dev-plan.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-plan` first before doing anything."
+
 **Parent skill: `omega-dev-coordinate`.** If you have not invoked `omega-dev-coordinate` yet, invoke
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.

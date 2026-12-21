@@ -3,6 +3,8 @@ name: omega-present-file
 description: Turn a file the agent already has into a shareable public link and return that link. Use when the user asks to "send", "share", "link", or "get me" a file, PDF, image, report, CSV, or document; whenever you have produced a file (an HTML one-pager, a PDF, an image, an export) and need to hand the user a URL to it; or when a reply is really a document (a long table, a full report) that reads better as a link than as chat text. If you already have a public URL for the thing, just return that URL — do not re-host it.
 ---
 
+Announce: "I will read `Notes/Skills/omega-present-file` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

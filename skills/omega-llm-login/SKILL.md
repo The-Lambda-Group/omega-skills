@@ -3,6 +3,8 @@ name: omega-llm-login
 description: Use when a task needs an Omega or Claude credential, or is about to write a login, token or key anywhere in a plan, a task, a test fixture or a doc. Names the one place a Claude login lives — the Account's LlmLogin record — and the credential-boundary scan run before finishing.
 ---
 
+Announce: "I will read `Notes/Skills/omega-llm-login` first before doing anything."
+
 **Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.
 
 ## Credential boundary

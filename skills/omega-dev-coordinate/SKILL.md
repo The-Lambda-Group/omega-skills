@@ -3,6 +3,8 @@ name: omega-dev-coordinate
 description: Use when the user asks you to brainstorm, design, plan, revise a plan, or develop a change to code in a git repository — any software work that should end in a spec, a plan or commits — when the user asks about their dev machine, and whenever you are about to hand a development job to a Dev Subagent.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-coordinate` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

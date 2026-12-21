@@ -3,6 +3,8 @@ name: omega-dev-revise
 description: Use when the user changes a decision, a requirement or a task in a spec or plan that already exists, when a develop surface needs a plan corrected, or when a Dev Subagent's job message says to follow omega-dev-revise.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-revise` first before doing anything."
+
 **Parent skill: `omega-dev-coordinate`.** If you have not invoked `omega-dev-coordinate` yet, invoke
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.

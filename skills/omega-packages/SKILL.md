@@ -3,6 +3,8 @@ name: omega-packages
 description: discover, install, and use OmegaAI packages via the query-omega MCP.
 ---
 
+Announce: "I will read `Notes/Skills/omega-packages` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

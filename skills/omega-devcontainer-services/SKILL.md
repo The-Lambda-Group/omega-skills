@@ -3,6 +3,8 @@ name: omega-devcontainer-services
 description: Use when a Devcontainer's pod must run all the time instead of only when a session needs it (set `executionType` to `"always-on"`), or when a port of a Devcontainer's pod must answer on a web address of its own (a Devcontainer Service, made with `qo service up`, read with `qo service status`, removed with `qo service stop`). These are two separate things: an always-on Devcontainer needs no service, and a service starts nothing. Covers both, that a Devcontainer has one Execution Type and its sessions run in its always-on pod, who may manage a service (write permission on the Devcontainer; a service has no permission of its own), that visiting one is public, how a session starts your program, a tested VNC recipe and an untested Plex recipe.
 ---
 
+Announce: "I will read `Notes/Skills/omega-devcontainer-services` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 
