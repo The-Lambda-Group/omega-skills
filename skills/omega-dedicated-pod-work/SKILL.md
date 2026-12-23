@@ -3,6 +3,8 @@ name: omega-dedicated-pod-work
 description: Use when you want several jobs to run at the same time, each on a machine of its own (a render split into parts, a batch of builds, a fan-out of independent tasks), or one job that must not share its machine with your other sessions. Covers running a job on a Run Pod with `qo run` on a method whose Implementation sets `dedicatedPod` and `async`, reading it with `qo pod status`, stopping it with `qo pod stop`, getting its results out as public links, the limit of ten at once, and what happens when you stop reading.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dedicated-pod-work` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

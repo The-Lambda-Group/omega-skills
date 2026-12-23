@@ -3,6 +3,8 @@ name: omega-design-documents
 description: Use when a database page should hold a result kept current from another database page (a count, sum, minimum or maximum per group, or one row per mapped value): create, check the status of, read, update (it merges), resume, rebuild or delete a Design Document block by Path with the block_design_document_* tools.
 ---
 
+Announce: "I will read `Notes/Skills/omega-design-documents` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

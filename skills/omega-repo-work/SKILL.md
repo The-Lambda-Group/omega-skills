@@ -3,6 +3,8 @@ name: omega-repo-work
 description: Use when a job is to write or change code in a git repository — clone it, work on a branch, run its tests, commit, push the branch to GitHub, and produce its output (a build, a render) — whether you do it yourself or a job message tells you to follow this skill. Covers where the clone lives, reading the repo's own docs before writing code, the branch and commit identity, fixing your own code versus stopping on a tool failure, pushing only your branch, and recording where the work is.
 ---
 
+Announce: "I will read `Notes/Skills/omega-repo-work` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here. This skill
 uses three siblings: `omega-installing-software` (the container and its worker),

@@ -3,6 +3,8 @@ name: omega-pod-runs
 description: Run a command or a service on a prebuilt Devcontainer image with no agent session, in parallel pods. Use when the work is a program (a build, a test run, a batch job, a server) rather than a conversation, or when many copies of the same job should run at once.
 ---
 
+Announce: "I will read `Notes/Skills/omega-pod-runs` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it first, then come back here.
 
 **Workspace notes:** read `Notes/Skills/SKILL_NAME_HERE` in your default workspace, where SKILL_NAME_HERE is this skill's `name`.

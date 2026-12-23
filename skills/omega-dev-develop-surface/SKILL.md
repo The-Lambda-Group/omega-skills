@@ -3,6 +3,8 @@ name: omega-dev-develop-surface
 description: Use when a Dev Subagent carrying out a plan task replies with anything other than a clean reply (`omega-dev-coordinate` §4) — an error, a repeated failure, an unexpected finding, a conflict with how the code works, or a stop without a clear reason — or when a Dev Subagent's job message says to follow omega-dev-develop-surface.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-develop-surface` first before doing anything."
+
 **Parent skill: `omega-dev-develop`.** If you have not invoked `omega-dev-develop` yet, invoke it
 first — it says how a plan is carried out — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.

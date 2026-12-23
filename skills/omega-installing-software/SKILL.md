@@ -3,6 +3,8 @@ name: omega-installing-software
 description: Use when a task needs a program, library, or tool that is not installed in your own sandbox (a `command not found`, a missing interpreter or library), or when the user asks you to install software. You cannot install into your own container — software is installed by building a devcontainer that has it and handing the work to a worker agent that runs in that container. Covers checking your notes for a container you already built, building one, creating its worker, sending it a job, waiting for the answer, and recording the container in your notes so a later session reuses it.
 ---
 
+Announce: "I will read `Notes/Skills/omega-installing-software` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

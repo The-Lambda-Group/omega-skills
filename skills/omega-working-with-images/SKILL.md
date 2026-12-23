@@ -3,6 +3,8 @@ name: omega-working-with-images
 description: Use when you are about to read, download, screenshot, render or generate images or video frames, or when a tool result of yours will contain pictures. A model request that carries more than 30 MB of image content in total is refused, and every request resends every image still in your Session, so a Session that keeps looking at large images stops working. Covers the limit, how to look at many images without passing it, and what to do when a request has been refused.
 ---
 
+Announce: "I will read `Notes/Skills/omega-working-with-images` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

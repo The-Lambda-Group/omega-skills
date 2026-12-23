@@ -3,6 +3,8 @@ name: omega-run-pod-development
 description: Use when you develop or test a service on Run Pods whose source code sits in the shared Artifact Dir on NFS, so that many sessions each run their own copy and the image is rebuilt only when dependencies change. Covers the Dev Dir, a Dev Tree per plan, the Dev Image and Deps Branch, the Dev Launcher, a Dev Run, and the rule that the Artifact Dir is public, and the Private Dir for what must not be public.
 ---
 
+Announce: "I will read `Notes/Skills/omega-run-pod-development` first before doing anything."
+
 **Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it
 first — it establishes how to find your bearings in a workspace — then come back here.
 

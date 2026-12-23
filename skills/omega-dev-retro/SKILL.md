@@ -3,6 +3,8 @@ name: omega-dev-retro
 description: Use when a plan's Status is done and no retro exists for it, when the user asks for a retro or a wrap-up of finished development work, or when a Dev Subagent's job message says to follow omega-dev-retro.
 ---
 
+Announce: "I will read `Notes/Skills/omega-dev-retro` first before doing anything."
+
 **Parent skill: `omega-dev-coordinate`.** If you have not invoked `omega-dev-coordinate` yet, invoke
 it first — it says who does what in development work — then come back here.
 A Dev Subagent skips that line and goes straight to its part below.
