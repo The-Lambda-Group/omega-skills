@@ -71,7 +71,7 @@ Section 2 is for a job you wait on until it ends. A database or an engine that l
 the same turn use is a service: it does not end. Do not start it with a bare `command &`: the bash
 call stays open until the command ends (a `sleep 1000 &` holds the call for all 1000 seconds). Start it
 as a session of the worker's own server, which keeps it running and lets you stop it. The devcontainer
-needs `curl` and `jq` in `features.apt` (the Dev Machine's has them):
+needs `curl` and `jq` in `features.apt`:
 
 ```bash
 PTY_ID=$(curl -s -X POST "http://localhost:${PORT:-4096}/pty" -H 'Content-Type: application/json' \

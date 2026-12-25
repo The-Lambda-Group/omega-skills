@@ -15,38 +15,4 @@
   <dt>Child Skill</dt>
   <dd>A skill named in a Parent Skill's <code>## Children</code> list, with one line saying when to use it. Every skill except the Root Skill is a Child Skill.</dd>
 
-  <dt>Coordinator</dt>
-  <dd>In development work, the agent talking to the user. It holds the conversation and dispatches Dev Subagents; it never reads or writes the Dev Volume itself. See <code>omega-dev-coordinate</code>.</dd>
-
-  <dt>Dev Subagent</dt>
-  <dd>A fresh session of the Dev Machine's worker, given one self-contained job by the Coordinator — explore, write a spec, write a plan, revise, carry out one task, probe — and replying with a report.</dd>
-
-  <dt>Dev Machine</dt>
-  <dd>Three blocks in the user's workspace: a Devcontainer whose <code>mounts</code> attach the Dev Volume, and a worker service account whose sessions boot that Devcontainer. See <code>omega-dev-machine</code>.</dd>
-
-  <dt>Dev Volume</dt>
-  <dd>The Dev Machine's Volume: persistent disk holding the repositories (the Repos directory) and the specs and plans (the Plans directory, <code>&lt;mount&gt;/.omega</code>).</dd>
-
-  <dt>Dev Machine Record</dt>
-  <dd>The note page named <code>Dev Machine</code> that <code>&lt;root&gt;/Notes/README</code> links, at <code>&lt;root&gt;/Notes/Development/Dev Machine</code> (the path a default record is written at) or inside another folder of the user's notes that the README links, naming the Dev Machine's Workspace, Devcontainer, Devcontainer JSON, Volume, Mount, Worker, Repos and Plans.</dd>
-
-  <dt>Plans Index</dt>
-  <dd>The database page named <code>Plans</code> that <code>&lt;root&gt;/Notes/README</code> links, at <code>&lt;root&gt;/Notes/Plans</code> or inside a folder of the user's notes such as <code>&lt;root&gt;/Notes/Development/Plans</code>: one row per plan, keyed by Plan Name, indexed by <code>Created</code>, with Status, Repository, Base, Spec, Plan and Branch, and a "Most recent" view.</dd>
-
-  <dt>Revise Goal</dt>
-  <dd>The goal a Coordinator sets on its own session, through <code>agent_goal</code>, when new work starts: the commander kit's <code>default.txt</code> loop worded for <code>omega-dev-revise</code> &mdash; revise the plan on a loop until it is exact, with no development. It ends with a <code>State:</code> line, not a judge. See <code>omega-dev-coordinate</code>.</dd>
-
-  <dt>Phase Goal</dt><dd>The Revise Goal or Development Goal a Coordinator holds while a phase skill (<code>omega-dev-brainstorm</code>, <code>omega-dev-plan</code>, <code>omega-dev-revise</code>, <code>omega-dev-develop</code>) runs; each skill's Coordinator section says which, and <code>omega-dev-retro</code> clears it. See <code>omega-dev-coordinate</code>.</dd>
-  <dt>Development Goal</dt>
-  <dd>The goal that replaces the Revise Goal when the user tells a Coordinator to develop an approved plan: the commander kit's <code>develop.txt</code> loop worded for <code>omega-dev-develop</code> &mdash; develop, revise and handle surface events until the tests are comprehensive. A Coordinator holds exactly one of the two goals while it works. See <code>omega-dev-coordinate</code>.</dd>
-
-  <dt>Dev Subagent Watch</dt>
-  <dd>The Session Subscription a Coordinator registers on each Dev Subagent session she dispatches (<code>qo agent watch</code>), so its Run End wakes her; it never replaces reading the reply. See <code>omega-dev-coordinate</code>.</dd>
-
-  <dt>Plan Name</dt>
-  <dd><code>YYYY-MM-DD-&lt;topic&gt;</code>, unique in the Plans Index; it names the spec and plan files and, without the date, the branch <code>feat/&lt;topic&gt;</code>.</dd>
-  <dt>Plan-only devcontainer</dt>
-  <dd>A second devcontainer block that mounts the same Dev Volume as the Dev Machine's Devcontainer, created for one plan that needs more than the Dev Machine's image, named in every Dev Subagent job of that plan, and deleted when the plan's loop ends; the Dev Machine's own Devcontainer is left unchanged. See <code>omega-dev-coordinate</code>.</dd>
-  <dt>Caller</dt>
-  <dd>The account that opens a Dev Subagent's session through <code>block_service_account_create_session</code>: for Cas, her user. The Worker service account inherits the Caller's model, LLM Account and Claude login wherever it has none of its own (<code>omega-ai-agent-service</code> <code>pages/agent-service/terms.html</code>, Caller).</dd>
 </dl>
