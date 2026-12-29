@@ -1,6 +1,6 @@
 ---
 name: omega-interrupted-turn
-description: Use when a worker or Dev Subagent you are waiting on reports `turn-state` `interrupted` in the output of your wait (its newest turn was cut off before it finished — the agent service was restarted, or a node was lost), or when a read of any session you started says `turn-state` `interrupted`. The session and its history are intact and one message continues it. Covers what to tell the user, the exact message to send, and when to stop.
+description: Use when a worker you are waiting on reports `turn-state` `interrupted` in the output of your wait (its newest turn was cut off before it finished — the agent service was restarted, or a node was lost), or when a read of any session you started says `turn-state` `interrupted`. The session and its history are intact and one message continues it. Covers what to tell the user, the exact message to send, and when to stop.
 ---
 
 Announce: "I will read `Notes/Skills/omega-interrupted-turn` first before doing anything."

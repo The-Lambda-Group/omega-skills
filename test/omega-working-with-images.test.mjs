@@ -16,9 +16,10 @@ test("the frontmatter names the skill after its folder and says when to use it, 
   assert.equal(lines[3], "---");
 });
 
-test("the first body line names the parent skill, as every skill in the tree does", () => {
-  assert.equal(lines[5], "**Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it");
-  assert.equal(lines[6], "first — it establishes how to find your bearings in a workspace — then come back here.");
+test("the body opens with the Announce line, then names the parent skill, as every skill in the tree does", () => {
+  assert.equal(lines[5], "Announce: \"I will read `Notes/Skills/omega-working-with-images` first before doing anything.\"");
+  assert.equal(lines[7], "**Parent skill: `omega-navigation`.** If you have not invoked `omega-navigation` yet, invoke it");
+  assert.equal(lines[8], "first — it establishes how to find your bearings in a workspace — then come back here.");
 });
 
 test("it names no worker, repository, workspace or person", () => {

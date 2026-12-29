@@ -20,15 +20,6 @@ Drop a skill's folder into your agent's skills directory.
 - [`skills/omega-dedicated-pod-work`](skills/omega-dedicated-pod-work) — run a job on a Run Pod of its own: `qo run` a method whose Implementation sets `dedicatedPod`, read it with `qo pod status`, stop it with `qo pod stop`, get results out as public links; ten at once.
 - [`skills/omega-run-pod-development`](skills/omega-run-pod-development) — develop a service on Run Pods whose source is in the shared Artifact Dir: a Dev Tree per plan, a Dev Image rebuilt only when dependencies change, a Dev Run per session; the Artifact Dir is public.
 - [`skills/omega-devcontainer-services`](skills/omega-devcontainer-services) — two separate things: set a Devcontainer's `executionType` to `"always-on"` so its pod runs all the time, and give a port of a Devcontainer's pod a public web address of its own with `qo service up`, `status` and `stop`; a service starts nothing.
-- [`skills/omega-dev-coordinate`](skills/omega-dev-coordinate) — development work: the agent talking to the user coordinates, Dev Subagents on the user's Dev Machine do the file and code work; it prefers a Dev Machine, follows the user's notes when they say not to use special containers, and sets its own session goal (a revise loop while planning, a development loop while developing).
-- [`skills/omega-dev-machine`](skills/omega-dev-machine) — find, check, set up or repair the Dev Machine (devcontainer + volume + worker) and its Notes record.
-- [`skills/omega-dev-brainstorm`](skills/omega-dev-brainstorm) — from an idea to an approved spec, with two or three approaches and the chosen one recorded in it.
-- [`skills/omega-dev-plan`](skills/omega-dev-plan) — from an approved spec to a plan that has passed a placeholder check and a review loop.
-- [`skills/omega-dev-revise`](skills/omega-dev-revise) — ledgered, in-place changes to a spec or plan; every review defect gets its ledger line.
-- [`skills/omega-dev-develop`](skills/omega-dev-develop) — a plan carried out one task per Dev Subagent.
-- [`skills/omega-dev-develop-surface`](skills/omega-dev-develop-surface) — a task that did not come back clean.
-- [`skills/omega-dev-retro`](skills/omega-dev-retro) — the record of a finished plan: incidents, tests run, ledgers, open items.
-- [`skills/omega-dev-close-out`](skills/omega-dev-close-out) — merge, push to a base branch or deploy: the user telling you to close out is the approval (no second approval); ask once only when nobody said to.
 - [`skills/omega-commander`](skills/omega-commander) — look after the user's other sessions: name them, give them goals, message them, and tell the user which ones need them.
 
 ## The skills tree
@@ -51,13 +42,4 @@ Invoke the parent before a child — the parent establishes the context the chil
   - **`omega-run-pod-development`** — developing a service on Run Pods whose source is in the shared Artifact Dir.
   - **`omega-devcontainer-services`** — always-on Devcontainers (`executionType`) and, separately, Devcontainer Services (a public web address for a port: `qo service up`/`status`/`stop`); a VNC and a Plex recipe.
   - **`omega-repo-work`** — writing code in a git repository: clone on a volume, branch, commit, push, build.
-  - **`omega-dev-coordinate`** — development work: you converse, Dev Subagents work.
-    - **`omega-dev-machine`** — the Dev Machine and its record.
-    - **`omega-dev-brainstorm`** — idea → approved spec.
-    - **`omega-dev-plan`** — spec → plan.
-    - **`omega-dev-revise`** — ledgered changes.
-    - **`omega-dev-develop`** — plan → commits.
-    - **`omega-dev-retro`** — finished plan → retro.
-    - **`omega-dev-close-out`** — retro → merge/deploy, when the user says to close out.
-      - **`omega-dev-develop-surface`** — a task that did not come back clean.
   - **`omega-commander`** — looking after the user's other sessions: names, goals, messages, the board.
