@@ -27,6 +27,11 @@ call shows in the chat as an ordinary tool call; your text reply is shown as alw
 
 `SESSION` is this session's id: the line `This session's id is` of your system prompt.
 
+Sources: the tag, the clip and the 503 when the workspace has no speech key are in
+`omega-ai-agent-service` `pages/agent-service/voice.html`; which clips the panel plays is in
+`query-omega` `pages/frontend/ui-patterns/cas-voice.html` ("Which clips play"); the command is in
+`query-omega-cli` `pages/cli/workflows/agent-session-messaging.html` ("Speaking in a Session").
+
 ## 1. Answer out loud
 
 Say your answer first, then do any work. Run it with the text in a quoted here-document, so quotes,
