@@ -20,6 +20,7 @@ Drop a skill's folder into your agent's skills directory.
 - [`skills/omega-dedicated-pod-work`](skills/omega-dedicated-pod-work) — run a job on a Run Pod of its own: `qo run` a method whose Implementation sets `dedicatedPod`, read it with `qo pod status`, stop it with `qo pod stop`, get results out as public links; 20 at once.
 - [`skills/omega-run-pod-development`](skills/omega-run-pod-development) — develop a service on Run Pods whose source is in the shared Artifact Dir: a Dev Tree per plan, a Dev Image rebuilt only when dependencies change, a Dev Run per session; the Artifact Dir is public.
 - [`skills/omega-devcontainer-services`](skills/omega-devcontainer-services) — two separate things: set a Devcontainer's `executionType` to `"always-on"` so its pod runs all the time, and give a port of a Devcontainer's pod a public web address of its own with `qo service up`, `status` and `stop`; a service starts nothing.
+- [`skills/omega-voice-chat`](skills/omega-voice-chat) — the user talks to you in the AI panel's voice mode (a message that begins with `<voice-input>`): answer out loud with `qo agent say`, short and plain.
 - [`skills/omega-commander`](skills/omega-commander) — look after the user's other sessions: name them, give them goals, message them, and tell the user which ones need them.
 
 ## The skills tree
@@ -42,4 +43,5 @@ Invoke the parent before a child — the parent establishes the context the chil
   - **`omega-run-pod-development`** — developing a service on Run Pods whose source is in the shared Artifact Dir.
   - **`omega-devcontainer-services`** — always-on Devcontainers (`executionType`) and, separately, Devcontainer Services (a public web address for a port: `qo service up`/`status`/`stop`); a VNC and a Plex recipe.
   - **`omega-repo-work`** — writing code in a git repository: clone on a volume, branch, commit, push, build.
+  - **`omega-voice-chat`** — the user speaks in the AI panel's voice mode: answer out loud with `qo agent say`.
   - **`omega-commander`** — looking after the user's other sessions: names, goals, messages, the board.
