@@ -32,6 +32,8 @@ Invoke a child only after you have read this skill. Each says what it is for:
 - **`omega-packages`** — discovering, installing, and using OmegaAI packages.
 - **`omega-present-file`** — handing the user a public link to a file you have or produced (a
   report, an export, an image). Use it whenever the answer is a file, not chat text.
+- **`omega-voice-chat`** — a message begins with `<voice-input>` (the user is speaking in the AI
+  panel's voice mode), or the user asks you to say something out loud: answer with `qo agent say`.
 
 Creating a missing `Notes/README` is not a child skill: it is the section "Creating a Notes/README"
 below, in this skill.
