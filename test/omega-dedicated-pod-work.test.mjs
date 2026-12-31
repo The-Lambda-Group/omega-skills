@@ -26,11 +26,11 @@ test("it names no worker, repository, workspace or person", () => {
   for (const bad of [/ryan/i, /personal-worker/i, /cas-reels/i, /lambda-?group/i, /3b12bbed/, /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-/, /github\.com\/[A-Za-z-]+\//]) assert.ok(!bad.test(skill), `the skill matches ${bad}`);
 });
 
-test("it carries the three commands, the limit of ten and its error kind, and the Run Lease", () => {
+test("it carries the three commands, the limit of 20 and its error kind, and the Run Lease", () => {
   assert.ok(skill.includes("qo run \"PAGE_PATH\" -p PROTOCOL -m METHOD --args '[]'"));
   assert.ok(skill.includes("qo pod status POD_ID"));
   assert.ok(skill.includes("qo pod stop POD_ID"));
-  assert.match(skill, /\*\*ten\*\* Run Pods/);
+  assert.match(skill, /\*\*20\*\* Run Pods at once, counted per Account/);
   assert.match(skill, /HTTP status 429 and the kind `pod-cap`/);
   assert.match(skill, /Every `qo pod status` read renews the lease/);
 });
